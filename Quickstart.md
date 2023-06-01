@@ -37,6 +37,12 @@ For each data type, you need to know its fields, where to store it, and the list
 For each action, you need to know the parameters, what does it return, required authentication, which API will it be available from.
 
 # Set up your core project service
+Now that you know what you have to build, you can move to the first step of the implementation: create the core project for your services.
+This consists in inheriting the core classes for a service into your own. This dependency will be added in each one of your services. You will be able to also add any custom helpers or other processing methods you want to share between services.
+
+To make it easier, we prepared a template for you: [core service template](https://github.com/omnislash-com/es4x-tpl-project-core).
+
+You can go ahead and use this template to create your own library.
 
 # Create your first service
 
