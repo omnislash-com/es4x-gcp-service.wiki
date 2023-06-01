@@ -19,7 +19,12 @@ The advantages of having a multiple of services?
 * dedicated team: you can assign different developers to each service. It can simplify your project management or hiring process.
 * different languages and storage: each service could potentially be written using different languages if needed. You can also use different storage engine for each service.
 
+Downsides:
+* it requires a little bit more design to properly build the list of services.
+* maintenance could also take a bit longer because you have to switch between services.
+* inter-services communication can also be challenging, or at least requires more thoughts to it.
 
+And again, your application could only have one service to manage it all.
 
 ### API Services
 An API service is a specific type of service that will receive the calls coming from the clients and process them.
@@ -33,6 +38,11 @@ It will handle:
 
 There can be several API services in your project: they can all access the same services but with different authentication or different endpoints allowed. This way you can build an API to use for your consumer facing applications, and another API to use for your internal management tools.
 
+### Inter-services communication
+There are 3 main ways to communicate between services:
+* **Direct communication**: a service calls an endpoint on another service and is waiting for an immediate response. This type of communication should only be used on a API service.
+* **Asynchronous task**: a service needs some data from another one but cannot request it directly. It will have to send a message to the service with its request, then the service will process at some point in time and will return the data to the caller. You can use a dedicated service to manage these calls and retries.
+* **Publish / Listen to events**: a service can emit an event when something is done, then other services can be notified when that event is emitted. 
+
 ### API Clients
-
-
+API clients will be used by your frontend application to call the endpoints. You can have different clients depending on the languages you need for your client application.
