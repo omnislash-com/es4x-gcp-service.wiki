@@ -1,10 +1,9 @@
-# Introduction
 Welcome to this framework with no name that will help you easily build **RESTful APIs** based on a **microservices architecture** hosted on [Google Cloud Platform](https://cloud.google.com/) and using the fast and powerful [ES4X runtime](https://reactiverse.io/es4x/).
 
-## Architecture Overview
+# Architecture Overview
 Insert drawing here
 
-### Services
+## Services
 A service is the piece of code that will manage your data, its processing and its storage. You can have only one service to manage your whole system (which would make it a monolithic architecture), or explode your project in a multitude of services.
 
 You usually want to follow these best practices when designing a service:
@@ -26,7 +25,7 @@ Downsides:
 
 And again, your application could only have one service to manage it all.
 
-### API Services
+## API Services
 An API service is a specific type of service that will receive the calls coming from the clients and process them.
 
 It will handle:
@@ -38,29 +37,29 @@ It will handle:
 
 There can be several API services in your project: they can all access the same services but with different authentication or different endpoints allowed. This way you can build an API to use for your consumer facing applications, and another API to use for your internal management tools.
 
-### Inter-services communication
+## Inter-services communication
 There are 3 main ways to communicate between services:
 * **Direct communication**: a service calls an endpoint on another service and is waiting for an immediate response. This type of communication should only be used on a API service.
 * **Asynchronous task**: a service needs some data from another one but cannot request it directly. It will have to send a message to the service with its request, then the service will process at some point in time and will return the data to the caller. You can use a dedicated service to manage these calls and retries.
 * **Publish / Listen to events**: a service can emit an event when something is done, then other services can be notified when that event is emitted. 
 
-### API Clients
+## API Clients
 API clients will be used by your frontend application to call the endpoints. You can have different clients depending on the languages you need for your client application.
 
-## What the framework provides
+# What the framework provides
 * A set of libraries for ES4X
 * Core classes to build a service
 * Several common services templates
 * Tool to automatically generate the API client code
 
-### Libraries for ES4X
+## Libraries for ES4X
 We have opened a few libraries to help you code with ES4X:
 * [Utilities](https://github.com/omnislash-com/es4x-utils): this will give you many different utility classes to manage objects, strings, dates, web connection, and more.
 * [Google Cloud Platform](https://github.com/omnislash-com/es4x-sdk-gcp): this is a SDK to access Google Cloud Platform services.
 * [PostgreSQL](https://github.com/omnislash-com/es4x-sdk-pgsql): you can query PGSQL via this project.
 * [Cache / Redis](https://github.com/omnislash-com/es4x-cache): this project offers a caching system and Redis SDK.
 
-### Core classes to build a service
+## Core classes to build a service
 This [project](https://github.com/omnislash-com/es4x-gcp-service) offers the core classes to build a service. The framework can handle:
 * Queries to PGSql or Firestore
 * Redis cache
@@ -70,14 +69,14 @@ This [project](https://github.com/omnislash-com/es4x-gcp-service) offers the cor
 * Pre / Post processing of data at the API level
 * Deployment to GCP Cloud Run
 
-### Common services templates
+## Common services templates
 Services to open:
 * Task processor
 * Notification sender?
 * Notification listener?
 * OAuth?
 
-### Code generation
+## Code generation
 The framework also offers this [project](https://github.com/omnislash-com/omni-code-generator) to automatically generate the source code of the API clients in the following languages:
 * Javascript
 * Typescript
