@@ -46,3 +46,40 @@ There are 3 main ways to communicate between services:
 
 ### API Clients
 API clients will be used by your frontend application to call the endpoints. You can have different clients depending on the languages you need for your client application.
+
+## What the framework provides
+* A set of libraries for ES4X
+* Core classes to build a service
+* Several common services templates
+* Tool to automatically generate the API client code
+
+### Libraries for ES4X
+We have opened a few libraries to help you code with ES4X:
+* [Utilities](https://github.com/omnislash-com/es4x-utils): this will give you many different utility classes to manage objects, strings, dates, web connection, and more.
+* [Google Cloud Platform](https://github.com/omnislash-com/es4x-sdk-gcp): this is a SDK to access Google Cloud Platform services.
+* [PostgreSQL](https://github.com/omnislash-com/es4x-sdk-pgsql): you can query PGSQL via this project.
+* [Cache / Redis](https://github.com/omnislash-com/es4x-cache): this project offers a caching system and Redis SDK.
+
+### Core classes to build a service
+This [project](https://github.com/omnislash-com/es4x-gcp-service) offers the core classes to build a service. The framework can handle:
+* Queries to PGSql or Firestore
+* Redis cache
+* Direct, Asynchronous or Pub/Sub inter-services communication
+* Authentication verification
+* Request forwarding to other services
+* Pre / Post processing of data at the API level
+* Deployment to GCP Cloud Run
+
+### Common services templates
+Services to open:
+* Task processor
+* Notification sender?
+* Notification listener?
+* OAuth?
+
+### Code generation
+The framework also offers this [project](https://github.com/omnislash-com/omni-code-generator) to automatically generate the source code of the API clients in the following languages:
+* Javascript
+* Typescript
+* Kotlin
+* Swift
